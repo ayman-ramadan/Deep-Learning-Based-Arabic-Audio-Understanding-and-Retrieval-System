@@ -1,0 +1,2 @@
+[console_scripts]
+ai-projects = ai_projects.cli:main
