@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Engineering Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#website">
+          <span class="brand-mark">AI</span>
+          <span>
+            <strong>Engineering Studio</strong>
+            <small>Website QA + Audio Intelligence</small>
+          </span>
+        </a>
+
+        <nav class="project-switch" aria-label="Project switcher">
+          <button class="switch-button active" type="button" data-view="website">Website QA</button>
+          <button class="switch-button" type="button" data-view="audio">Audio Analysis</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="workspace active" id="website-workspace" data-workspace="website">
+          <div class="workspace-grid">
+            <form class="control-surface" id="website-form">
+              <div class="section-kicker">Project 1</div>
+              <h1>Ask Arabic news and keep the sources close.</h1>
+              <p class="lede">
+                Crawl an Arabic website, extract the readable content, retrieve the strongest
+                passages, and answer with linked evidence.
+              </p>
+
+              <label for="api-url">API endpoint</label>
+              <input id="api-url" name="api-url" type="url" value="http://127.0.0.1:8000" />
+
+              <div class="field-row">
+                <div>
+                  <label for="website-url">Website URL</label>
+                  <input
+                    id="website-url"
+                    name="website-url"
+                    type="url"
+                    value="https://gate.ahram.org.eg/"
+                    placeholder="https://gate.ahram.org.eg/"
+                  />
+                </div>
+                <div>
+                  <label for="website-top-k">Top K</label>
+                  <input id="website-top-k" name="website-top-k" type="number" min="1" max="10" value="5" />
+                </div>
+              </div>
+
+              <label for="website-question">Question</label>
+              <textarea id="website-question" name="website-question" rows="3" dir="auto">ما أبرز الأخبار أو الأقسام في بوابة الأهرام؟</textarea>
+
+              <label for="website-text">Optional extracted text</label>
+              <textarea
+                id="website-text"
+                name="website-text"
+                rows="6"
+                dir="auto"
+                placeholder="الصق نص الصفحة هنا لتجربة عربية سريعة بدون الاعتماد على جلب الموقع."
+              ></textarea>
+
+              <div class="action-row">
+                <button class="primary-action" type="submit">Run Website QA</button>
+                <button class="secondary-action" type="button" id="load-website-sample">Load Sample</button>
+              </div>
+            </form>
+
+            <section class="result-surface website-vibe" aria-live="polite">
+              <img
+                class="vibe-image"
+                src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
+                alt="Newspapers and digital news reading"
+              />
+              <div class="result-header">
+                <span class="status-pill" id="website-status">Ready</span>
+                <span class="confidence" id="website-confidence">Confidence --</span>
+              </div>
+              <h2>Answer</h2>
+              <p class="answer-text" id="website-answer">
+                اسأل عن الصفحة لرؤية الإجابة والمصادر المستخرجة.
+              </p>
+              <div class="source-list" id="website-sources"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace" id="audio-workspace" data-workspace="audio">
+          <div class="workspace-grid">
+            <form class="control-surface" id="audio-form">
+              <div class="section-kicker audio">Project 2</div>
+              <h1>Turn speech into searchable knowledge.</h1>
+              <p class="lede">
+                Review transcripts, summarize long recordings, and search for moments that matter.
+              </p>
+
+              <label for="audio-api-url">API endpoint</label>
+              <input id="audio-api-url" name="audio-api-url" type="url" value="http://127.0.0.1:8000" />
+
+              <label for="audio-file">Audio preview</label>
+              <input id="audio-file" name="audio-file" type="file" accept="audio/*" />
+              <audio id="audio-preview" controls></audio>
+
+              <div class="recorder-panel">
+                <div class="recorder-header">
+                  <strong>Computer microphone</strong>
+                  <span id="recording-status">Idle</span>
+                </div>
+                <div class="field-row">
+                  <div>
+                    <label for="speech-language">Speech language</label>
+                    <select id="speech-language" name="speech-language">
+                      <option value="ar-EG" selected>Arabic - Egypt</option>
+                      <option value="ar-SA">Arabic - Saudi Arabia</option>
+                      <option value="ar">Arabic</option>
+                      <option value="en-US">English - US</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="recording-format">Format</label>
+                    <input id="recording-format" value="webm" disabled />
+                  </div>
+                </div>
+                <div class="action-row recorder-actions">
+                  <button class="secondary-action" type="button" id="start-recording">Start Recording</button>
+                  <button class="secondary-action danger-action" type="button" id="stop-recording" disabled>
+                    Stop
+                  </button>
+                  <a class="download-action" id="download-recording" href="#" download="recording.webm" hidden>
+                    Download
+                  </a>
+                </div>
+                <p class="helper-text">
+                  Browser speech recognition will fill the transcript when your browser supports it.
+                </p>
+              </div>
+
+              <label for="audio-transcript">Transcript</label>
+              <textarea
+                id="audio-transcript"
+                name="audio-transcript"
+                rows="8"
+                dir="auto"
+                placeholder="Paste the transcript from Whisper, faster-whisper, or your sidecar .txt file."
+              ></textarea>
+
+              <div class="field-row">
+                <div>
+                  <label for="audio-query">Search query</label>
+                  <input id="audio-query" name="audio-query" type="text" value="الموعد النهائي" dir="auto" />
+                </div>
+                <div>
+                  <label for="audio-top-k">Top K</label>
+                  <input id="audio-top-k" name="audio-top-k" type="number" min="1" max="10" value="5" />
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="primary-action audio-action" type="submit">Analyze Transcript</button>
+                <button class="secondary-action" type="button" id="load-audio-sample">Load Sample</button>
+              </div>
+            </form>
+
+            <section class="result-surface audio-vibe" aria-live="polite">
+              <img
+                class="vibe-image"
+                src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1200&q=80"
+                alt="Studio microphone for audio recording"
+              />
+              <canvas id="waveform" width="900" height="170" aria-label="Audio activity waveform"></canvas>
+              <div class="result-header">
+                <span class="status-pill audio-pill" id="audio-status">Ready</span>
+                <span class="confidence" id="audio-count">0 hits</span>
+              </div>
+              <h2>Summary</h2>
+              <p class="answer-text" id="audio-summary">
+                Add a transcript to generate a concise summary and searchable moments.
+              </p>
+              <div class="source-list" id="audio-results"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
